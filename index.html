@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Islam - TK Harapan Bunda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">🌙 Belajar Islam</div>
+        <button class="home-button" onclick="keBeranda()">⌂ Beranda</button>
+    </header>
+
+    <main>
+
+        <!-- HALAMAN BERANDA -->
+        <section id="beranda" class="halaman aktif">
+            
+<div class="hero">
+
+    <div class="hero-text">
+        <span class="label">BELAJAR SAMBIL BERMAIN</span>
+
+        <h1>Assalamu'alaikum! 👋</h1>
+
+        <p>
+            Yuk, belajar wudhu dan shalat bersama!
+            Belajar jadi lebih mudah dan menyenangkan.
+        </p>
+
+        <button class="tombol utama" onclick="bukaHalaman('wudhu')">
+            Mulai Belajar →
+        </button>
+    </div>
+
+    <div class="hero-character">
+        <img src="assets/anak_anak.png" alt="Karakter anak-anak">
+    </div>
+
+</div>
+
+<!-- MENU KEGIATAN DI BAWAH HERO -->
+
+            <h2 class="judul-menu">Ayo Pilih Kegiatan!</h2>
+
+            <div class="menu-grid">
+                <button class="kartu kartu-wudhu" onclick="bukaHalaman('wudhu')">
+                    <span class="gambar-menu">🚿</span>
+                    <strong>Belajar Wudhu</strong>
+                    <small>Belajar urutan berwudhu</small>
+                </button>
+
+                <button class="kartu kartu-shalat" onclick="bukaHalaman('shalat')">
+                    <span class="gambar-menu">🕌</span>
+                    <strong>Belajar Shalat</strong>
+                    <small>Kenali gerakan shalat</small>
+                </button>
+
+                <button class="kartu kartu-game" onclick="bukaHalaman('permainan')">
+                    <span class="gambar-menu">🎮</span>
+                    <strong>Permainan</strong>
+                    <small>Jawab pertanyaan seru</small>
+                </button>
+
+                <button class="kartu kartu-video" onclick="bukaHalaman('video')">
+                    <span class="gambar-menu">📺</span>
+                    <strong>Video Edukasi</strong>
+                    <small>Belajar melalui video</small>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- HALAMAN WUDHU -->
+        <section id="wudhu" class="halaman">
+            <div class="judul-halaman">
+                <h1>💧 Belajar Wudhu</h1>
+                <p>Pelajari urutan tata cara wudhu.</p>
+            </div>
+
+            <div class="materi-card">
+                <div class="ilustrasi" id="gambarWudhu">🧒🏻💧</div>
+
+                <h2 id="judulWudhu">1. Membaca Basmalah</h2>
+
+                <p id="deskripsiWudhu">
+                    Mulailah berwudhu dengan membaca Bismillah.
+                </p>
+
+                <div class="kontrol-materi">
+
+                    <button class="tombol sekunder" onclick="langkahWudhu(-1)">
+                        ← Sebelumnya
+                    </button>
+
+                    <span id="nomorWudhu">1 / 10</span>
+
+                    <!-- TEMPAT TOMBOL AUDIO -->
+                    <div id="audioWudhuNav"></div>
+
+                    <button class="tombol utama" onclick="langkahWudhu(1)">
+                        Selanjutnya →
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+
+        
+        <!-- HALAMAN SHALAT -->
+<section id="shalat" class="halaman">
+    <div class="judul-halaman">
+        <h1>🕌 Belajar Shalat</h1>
+        <p>Kenali tata cara shalat dari niat sampai salam.</p>
+    </div>
+
+    <div class="materi-card">
+        <div class="ilustrasi" id="gambarShalat">🧍🏻</div>
+
+        <h2 id="judulShalat">1. Niat</h2>
+
+        <p id="deskripsiShalat">
+            Berdiri tegak menghadap kiblat. Sebelum memulai shalat,
+            berniat di dalam hati sesuai dengan shalat yang akan dikerjakan.
+        </p>
+
+        <div class="kontrol-materi">
+
+            <button class="tombol sekunder" onclick="langkahShalat(-1)">
+                ← Sebelumnya
+            </button>
+
+            <span id="nomorShalat">1 / 13</span>
+
+            <!-- TEMPAT TOMBOL VIDEO -->
+            <div id="videoShalatNav"></div>
+
+            <button class="tombol utama" onclick="langkahShalat(1)">
+                Selanjutnya →
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+
+       
+<!-- HALAMAN PERMAINAN -->
+<section id="permainan" class="halaman">
+
+    <div class="judul-halaman">
+        <h1>🎮 Ayo Bermain!</h1>
+        <p>Susun gambar gerakan wudhu dengan urutan yang benar!</p>
+    </div>
+
+    <div class="materi-card game-wudhu">
+
+        <div class="game-header">
+            <div class="game-icon">🧩💧</div>
+            <h2>Susun Urutan Wudhu</h2>
+            <p>Sentuh gambar sesuai urutan wudhu, ya!</p>
+        </div>
+
+        <div class="game-progress">
+            <span id="gameProgress">0 dari 8 gambar benar</span>
+            <div class="progress-bg">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="urutanTerpilih" class="urutan-terpilih">
+            <div class="kotak-urutan">1</div>
+            <div class="kotak-urutan">2</div>
+            <div class="kotak-urutan">3</div>
+            <div class="kotak-urutan">4</div>
+            <div class="kotak-urutan">5</div>
+            <div class="kotak-urutan">6</div>
+            <div class="kotak-urutan">7</div>
+            <div class="kotak-urutan">8</div>
+        </div>
+
+        <div id="pilihanGambarWudhu" class="pilihan-gambar-wudhu"></div>
+
+        <p id="pesanGame" class="pesan-game">
+            🌟 Ayo mulai bermain!
+        </p>
+
+        <button
+            type="button"
+            class="tombol utama"
+            onclick="mulaiGameWudhu()">
+            🔄 Main Lagi
+        </button>
+
+    </div>
+
+</section>
+
+
+
+        <!-- HALAMAN VIDEO EDUKASI -->
+        <section id="video" class="halaman">
+
+            <div class="judul-halaman">
+                <h1>📺 Video Edukasi</h1>
+                <p>
+                    Pilih video pembelajaran yang ingin kamu tonton!
+                </p>
+            </div>
+
+            <div class="menu-grid">
+
+                <!-- VIDEO WUDHU -->
+                <div class="kartu kartu-wudhu">
+                    <span class="gambar-menu">💧</span>
+
+                    <h2>Video Edukasi Wudhu</h2>
+
+                    <p>
+                        Yuk, belajar tata cara wudhu melalui video pembelajaran!
+                    </p>
+
+                    <button class="tombol utama" onclick="bukaVideoWudhu()">
+                        ▶ Tonton Video Wudhu
+                    </button>
+                </div>
+
+
+                <!-- VIDEO SHALAT -->
+                <div class="kartu kartu-shalat">
+                    <span class="gambar-menu">🕌</span>
+
+                    <h2>Video Edukasi Shalat</h2>
+
+                    <p>
+                        Yuk, belajar gerakan dan tata cara shalat melalui video pembelajaran!
+                    </p>
+
+                    <button class="tombol utama" onclick="bukaVideoShalat()">
+                        ▶ Tonton Video Shalat
+                    </button>
+                </div>
+
+            </div>
+
+            <button class="tombol sekunder" onclick="keBeranda()">
+                ← Kembali ke Beranda
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Belajar Islam | TK Harapan Bunda</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+ 

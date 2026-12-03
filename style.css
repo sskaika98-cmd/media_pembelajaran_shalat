@@ -1,0 +1,1148 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #fff9ed;
+    color: #284b3d;
+}
+
+.header {
+    background: #245b48;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.home-button {
+    border: none;
+    border-radius: 20px;
+    padding: 10px 18px;
+    background: #fff0c9;
+    color: #245b48;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+#tombolMusik {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    min-height: 75vh;
+}
+
+.halaman {
+    display: none;
+    animation: muncul 0.4s ease;
+}
+
+.halaman.aktif {
+    display: block;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   BERANDA
+=================================== */
+
+.hero {
+    background: linear-gradient(120deg, #d7f2d8, #fff0c9);
+    border-radius: 28px;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 300px;
+}
+
+.hero-text {
+    max-width: 620px;
+}
+
+.label {
+    background: #fff;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    margin: 25px 0 12px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.hero-character {
+    font-size: clamp(90px, 15vw, 160px);
+    animation: mengambang 2.5s infinite ease-in-out;
+}
+
+@keyframes mengambang {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* ===================================
+   TOMBOL
+=================================== */
+
+.tombol {
+    display: inline-block;
+    border: none;
+    border-radius: 15px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.tombol:hover,
+.kartu:hover {
+    transform: translateY(-4px);
+}
+
+.utama {
+    background: #287455;
+    color: white;
+}
+
+.sekunder {
+    background: #e9f0e8;
+    color: #245b48;
+}
+
+/* ===================================
+   MENU UTAMA
+=================================== */
+
+.judul-menu {
+    text-align: center;
+    margin: 42px 0 22px;
+    font-size: 27px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.kartu {
+    min-height: 230px;
+    border: none;
+    border-radius: 24px;
+    padding: 24px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #284b3d;
+    transition: 0.2s;
+    box-shadow: 0 6px 18px #284b3d12;
+}
+
+.kartu-wudhu {
+    background: #d8f1f6;
+}
+
+.kartu-shalat {
+    background: #f9e3c9;
+}
+
+.kartu-game {
+    background: #e8e0ff;
+}
+
+.kartu-video {
+    background: #ffe2e6;
+}
+
+.gambar-menu {
+    font-size: 65px;
+}
+
+.kartu strong {
+    font-size: 21px;
+}
+
+.kartu small {
+    font-size: 14px;
+}
+
+/* ===================================
+   HALAMAN MATERI
+=================================== */
+
+.judul-halaman {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.judul-halaman h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.judul-halaman p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.materi-card {
+    background: white;
+    border-radius: 25px;
+    padding: 35px 25px;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 8px 25px #284b3d12;
+}
+
+.ilustrasi {
+    font-size: 100px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.materi-card h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.materi-card p {
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.kontrol-materi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.pilihan-jawaban {
+    display: grid;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.pilihan-jawaban button {
+    background: #e9f3e9;
+    color: #245b48;
+    border: 2px solid #d5e6d5;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.pilihan-jawaban button:hover {
+    background: #d4ead6;
+}
+
+.link-video {
+    margin-top: 10px;
+}
+
+/* ===================================
+   GAMBAR ANIMASI WUDHU
+=================================== */
+
+.gambar-animasi-wudhu {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: 320px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 18px;
+}
+
+/* ===================================
+   DOA WUDHU
+=================================== */
+
+.doa-wudhu {
+    background: linear-gradient(135deg, #e0f7fa, #e8f5e9);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 450px;
+    margin: 15px auto;
+}
+
+.doa-wudhu .ikon-doa {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.doa-wudhu h3 {
+    color: #176b55;
+    margin-bottom: 10px;
+}
+
+.doa-wudhu p {
+    color: #52645c;
+    margin-bottom: 20px;
+}
+
+#tombolDoa {
+    background: #20a66a;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#tombolDoa:hover {
+    background: #168653;
+}
+
+/* ===================================
+   TOMBOL AUDIO DAN VIDEO
+=================================== */
+
+#audioWudhuNav,
+#videoShalatNav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#audioWudhuNav button,
+#videoShalatNav button {
+    background: #f5a623;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#audioWudhuNav button:hover,
+#videoShalatNav button:hover {
+    background: #e18b0b;
+    transform: scale(1.05);
+}
+
+/* ===================================
+   GAMBAR ANIMASI SHALAT
+=================================== */
+
+.gambar-animasi-shalat {
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ===================================
+   MENU PILIHAN GAME
+=================================== */
+
+.menu-pilihan-game {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 950px;
+    margin: 30px auto;
+}
+
+.kartu-pilihan-game {
+    min-height: 230px;
+    padding: 25px 18px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #e8e0ff, #fff0d8);
+    color: #284b3d;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    text-align: center;
+    box-shadow: 0 6px 18px #284b3d12;
+    transition: 0.25s;
+}
+
+.kartu-pilihan-game:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px #284b3d20;
+}
+
+.kartu-pilihan-game .ikon-game {
+    font-size: 60px;
+}
+
+.kartu-pilihan-game strong {
+    font-size: 19px;
+}
+
+.kartu-pilihan-game small {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ===================================
+   HALAMAN GAME TERPISAH
+=================================== */
+
+.halaman-game {
+    width: 100%;
+    animation: muncul 0.4s ease;
+}
+
+.tombol-kembali-game {
+    display: inline-block;
+    border: none;
+    border-radius: 20px;
+    padding: 11px 20px;
+    margin-bottom: 20px;
+    background: #e9f0e8;
+    color: #245b48;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tombol-kembali-game:hover {
+    background: #d5e8d8;
+    transform: translateX(-4px);
+}
+
+/* ===================================
+   GAME SUSUN URUTAN WUDHU
+=================================== */
+
+.game-wudhu {
+    text-align: center;
+    padding: 25px;
+}
+
+.game-header {
+    margin-bottom: 25px;
+}
+
+.game-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.game-header h2 {
+    color: #245b48;
+    margin-bottom: 8px;
+}
+
+.game-header p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.game-progress {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    font-weight: bold;
+    color: #245b48;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 13px;
+    background: #e5eee8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #f5a623;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.urutan-terpilih {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.kotak-urutan {
+    min-height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f2;
+    border: 2px dashed #b8cfc1;
+    border-radius: 12px;
+    color: #789080;
+    font-weight: bold;
+}
+
+.kotak-urutan.terisi {
+    background: #d8f4df;
+    border: 2px solid #65b77a;
+    color: #245b48;
+}
+
+/* Susunan kartu gambar */
+
+.pilihan-gambar-wudhu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.kartu-gambar-wudhu {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 230px;
+    padding: 12px;
+    background: #fff9ed;
+    border: 3px solid #e8e2d5;
+    border-radius: 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.kartu-gambar-wudhu:hover {
+    transform: translateY(-4px);
+    border-color: #f5a623;
+}
+
+/* Wadah GIF agar gambar tidak terpotong */
+
+.wadah-gambar-wudhu {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gambar-diam-wudhu {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 155px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.kartu-gambar-wudhu p {
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+    color: #284b3d;
+}
+
+.kartu-gambar-wudhu.terpilih {
+    opacity: 0.45;
+    border-color: #65b77a;
+    cursor: default;
+    pointer-events: none;
+    background: #e4f7e8;
+}
+
+/* Pesan game */
+
+.pesan-game {
+    min-height: 35px;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #245b48;
+    font-size: 17px;
+}
+
+.pesan-game.berhasil {
+    color: #24934c;
+}
+
+.pesan-game.salah {
+    color: #d65b45;
+}
+
+/* ===================================
+   GAME AYO PASANGKAN
+=================================== */
+
+.area-pasangan-game {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.kartu-pasangan-game {
+    min-width: 0;
+    min-height: 175px;
+    padding: 12px;
+    border: 3px solid #e8e2d5;
+    border-radius: 18px;
+    background: white;
+    color: #284b3d;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.kartu-pasangan-game:hover {
+    transform: translateY(-4px);
+    border-color: #f5a623;
+}
+
+.kartu-pasangan-game:active {
+    transform: scale(0.96);
+}
+
+/* Kartu gambar tertutup */
+
+.kartu-pasangan-game.tertutup {
+    background: linear-gradient(135deg, #e8e0ff, #dff5ff);
+    border: 3px dashed #b7a9e5;
+}
+
+.tutup-kartu-game {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    width: 100%;
+    min-height: 90px;
+}
+
+.label-tutup-kartu-game {
+    font-size: 13px;
+    font-weight: bold;
+    color: #6d6098;
+}
+
+/* Wadah GIF setelah kartu dibuka */
+
+.wadah-gambar-pasangan {
+    width: 100%;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gambar-pasangan-game {
+    display: block;
+    max-width: 100%;
+    max-height: 120px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: auto;
+}
+
+.kartu-pasangan-game .nama-pasangan-game {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Kartu yang sudah dipilih */
+
+.kartu-pasangan-game.terpilih {
+    border-color: #f5a623;
+    background: #fff7df;
+}
+
+/* Kartu yang sudah cocok */
+
+.kartu-pasangan-game.cocok {
+    border: 3px solid #65b77a;
+    background: #e1f7e5;
+    cursor: default;
+    pointer-events: none;
+}
+
+.kartu-pasangan-game.cocok:hover {
+    transform: none;
+}
+
+/* Kompatibilitas dengan class lama */
+
+.kartu-pasangan {
+    transition: transform 0.2s ease;
+}
+
+.kartu-pasangan:active {
+    transform: scale(0.94);
+}
+
+/* ===================================
+   ANIMASI KEMENANGAN
+=================================== */
+
+.perayaan-game {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 30px 15px;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #fff1bd, #ffe0ed, #dff5ff);
+    border-radius: 25px;
+}
+
+.perayaan-game.aktif {
+    display: block;
+    animation: munculPerayaan 0.7s ease;
+}
+
+.perayaan-game h2 {
+    color: #f08a00;
+    font-size: 32px;
+    animation: tulisanMenang 0.8s infinite alternate;
+}
+
+.perayaan-game p {
+    color: #315b45;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.confetti {
+    font-size: 30px;
+    animation: confettiJatuh 2s infinite;
+}
+
+.balon-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 15px 0;
+}
+
+.balon {
+    display: inline-block;
+    font-size: 45px;
+    margin: 10px;
+    animation: balonTerbang 2s infinite alternate ease-in-out;
+}
+
+.balon:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.balon:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.balon:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+.bintang {
+    font-size: 30px;
+    margin-top: 15px;
+    animation: bintangBersinar 1s infinite alternate;
+}
+
+@keyframes munculPerayaan {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes balonTerbang {
+    from {
+        transform: translateY(15px) rotate(-10deg);
+    }
+
+    to {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+@keyframes confettiJatuh {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(20px) rotate(180deg);
+    }
+}
+
+@keyframes tulisanMenang {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes bintangBersinar {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+/* ===================================
+   GAME TANGKAP BINTANG
+=================================== */
+
+.area-bintang {
+    margin: 15px 0;
+}
+
+@keyframes bintangTerbang {
+    from {
+        transform: translateY(0) rotate(-10deg) scale(0.9);
+    }
+
+    to {
+        transform: translateY(-12px) rotate(10deg) scale(1.1);
+    }
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #245b48;
+    color: white;
+    font-size: 14px;
+}
+
+/* ===================================
+   RESPONSIVE HP DAN TABLET
+=================================== */
+
+@media (max-width: 800px) {
+
+    .menu-pilihan-game {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pilihan-gambar-wudhu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .urutan-terpilih {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .area-pasangan-game {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===================================
+   RESPONSIVE HP
+=================================== */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    main {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .hero {
+        padding: 25px;
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-character {
+        font-size: 95px;
+    }
+
+    .menu-grid {
+        gap: 12px;
+    }
+
+    .kartu {
+        min-height: 190px;
+        padding: 15px 8px;
+    }
+
+    .gambar-menu {
+        font-size: 48px;
+    }
+
+    .kartu strong {
+        font-size: 16px;
+    }
+
+    .kartu small {
+        font-size: 12px;
+    }
+
+    .materi-card {
+        padding: 25px 15px;
+    }
+
+    .kontrol-materi {
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .kontrol-materi button {
+        width: 100%;
+    }
+
+    #audioWudhuNav,
+    #videoShalatNav {
+        width: 100%;
+        order: 3;
+    }
+
+    #tombolMusik {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        margin-right: 10px;
+    }
+
+    .judul-halaman h1 {
+        font-size: 27px;
+    }
+
+    .menu-pilihan-game {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .kartu-pilihan-game {
+        min-height: 175px;
+    }
+
+    .game-wudhu {
+        padding: 15px;
+    }
+
+    .pilihan-gambar-wudhu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kartu-gambar-wudhu {
+        min-height: 190px;
+        padding: 8px;
+    }
+
+    .wadah-gambar-wudhu {
+        height: 125px;
+    }
+
+    .gambar-diam-wudhu {
+        max-height: 120px;
+    }
+
+    .kartu-gambar-wudhu p {
+        font-size: 12px;
+    }
+
+    .urutan-terpilih {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .kotak-urutan {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    .area-pasangan-game {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .kartu-pasangan-game {
+        min-height: 145px;
+        padding: 8px;
+    }
+
+    .wadah-gambar-pasangan {
+        height: 100px;
+    }
+
+    .gambar-pasangan-game {
+        max-height: 95px;
+    }
+
+    .tutup-kartu-game {
+        font-size: 43px;
+        min-height: 75px;
+    }
+
+    .label-tutup-kartu-game {
+        font-size: 11px;
+    }
+
+    .kartu-pasangan-game .nama-pasangan-game {
+        font-size: 12px;
+    }
+
+    .perayaan-game h2 {
+        font-size: 25px;
+    }
+
+    .perayaan-game p {
+        font-size: 16px;
+    }
+}
+
+/* ===================================
+   RESPONSIVE HP KECIL
+=================================== */
+
+@media (max-width: 380px) {
+
+    .pilihan-gambar-wudhu {
+        gap: 7px;
+    }
+
+    .kartu-gambar-wudhu {
+        padding: 6px;
+    }
+
+    .kartu-pasangan-game {
+        min-height: 130px;
+    }
+
+    .gambar-diam-wudhu {
+        max-height: 105px;
+    }
+
+    .wadah-gambar-wudhu {
+        height: 110px;
+    }
+
+}
+.hero-character {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-character img {
+    width: 180px;
+    height: 200px;
+    object-fit: contain;
+    animation: kepalaGerak 2s ease-in-out infinite;
+}
+
+@keyframes kepalaGerak {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
